@@ -30,6 +30,9 @@ This is a structured record of the conversation, not a verbatim transcript.
 | Link capabilities | Operator, public address, NAT level: owner's server, local deduction, TOML declaration. No third-party public service |
 | Bandwidth | Interface counters and owner's iperf3 server; no active test on metered links |
 | Control and visibility | CLI, HTTP/JSON API, Prometheus metrics; local access only |
+| Local access | Control commands on a Unix socket protected by file permissions; read-only state and metrics on `127.0.0.1` |
+| Vulnerability reports | GitHub private vulnerability reporting |
+| Measurement server | Separate project, to be qualified on its own |
 | Configuration | TOML |
 | Delivery | `.deb` package |
 | Lab | Several VMs on libvirt/KVM, created by shell scripts (virt-install, cloud-init) |
@@ -54,9 +57,7 @@ This is a structured record of the conversation, not a verbatim transcript.
 
 ## Open points
 
-- Unix socket for control commands and read-only loopback HTTP: proposed in `docs/security.md`, to confirm.
-- Private channel for vulnerability reports: to be defined by the owner.
-- Protocol used by the measurement server to return the public address.
+- Scope, name and interface of the measurement server project.
 
 ## Lab validation, in priority order
 

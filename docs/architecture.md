@@ -9,7 +9,9 @@ This document describes the intended design. No code exists yet. Items marked **
 | systemd-networkd | VRFs, interfaces, addressing, IPv6 prefix delegation, router advertisements |
 | nftables (administrator) | NAT and filtering |
 | h42-multiwan | Tests, selection, default routes in the client VRFs, conntrack purge, change of the advertised IPv6 prefix |
-| Measurement server (owner) | iperf3, probe target, returns the public address it sees |
+| Measurement server (separate project) | iperf3, probe target, returns the public address it sees |
+
+Control commands use a Unix socket. State and metrics are read-only on `127.0.0.1`. See [security](security.md#local-interfaces).
 
 The application does not create VRFs or interfaces, and does not write nftables rules.
 
@@ -252,5 +254,4 @@ The ISP VMs simulate failures, loss, latency, prefix delegation and its absence.
 
 - Final systemd-networkd behaviour for the IPv6 prefix change.
 - Interaction between VRFs, NAT and connection tracking.
-- Protocol used by the measurement server to return the public address.
-- Split between Unix socket and loopback HTTP. See [security](security.md#local-interfaces).
+- Interface between the application and the measurement server, which is a separate project still to be qualified.

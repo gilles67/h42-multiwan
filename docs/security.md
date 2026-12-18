@@ -34,7 +34,7 @@ The final list will be reduced to what the tests prove necessary.
 
 The CLI, API and metrics are not reachable from the network. Remote access goes through SSH or a reverse proxy managed by the administrator.
 
-A loopback port is open to every local user of the router. The proposal, **to confirm by the owner**, is:
+A loopback port is open to every local user of the router. The two kinds of access are therefore separated:
 
 - control commands on a Unix socket protected by file permissions;
 - read-only state and metrics on `127.0.0.1`.
@@ -82,4 +82,4 @@ A tested example will be provided with the lab.
 
 ## Reporting a vulnerability
 
-Do not publish details in a public issue. The private reporting channel is **to be defined by the owner**.
+Do not publish details in a public issue. Use GitHub private vulnerability reporting: **Security** tab of the repository, then **Report a vulnerability**. The owner must enable this feature in the repository settings.
